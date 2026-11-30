@@ -367,7 +367,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; text
     <button class="tab" role="tab" data-t="cls" aria-selected="false">② 종류 맞히기 · 붓꽃 <small>(분류 · k-최근접 이웃)</small></button>
     <button class="tab" role="tab" data-t="metric" aria-selected="false">📏 평가 지표</button>
     <button class="tab" role="tab" data-t="impl" aria-selected="false">🧭 구현 · 해석</button>
-    <button class="tab" role="tab" data-t="quiz" aria-selected="false">✏️ 정리 퀴즈</button>
+    <button class="tab" role="tab" data-t="tune" aria-selected="false">📈 성능 개선 · 과적합</button>
   </div>
   <nav class="toplinks" aria-label="실습 창">
     <a href="prep.html">🧹 전처리 · 보험 고객 표</a>
@@ -379,7 +379,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; text
 <main class="wrap">
   <div id="benchView">
     <div class="steps" id="stepBar"></div>
-    <p class="howto"><b>오늘 순서</b> ① 숫자 맞히기 <b>🟢 빈칸</b>(선생님과 함께) → <b>🟡 따라 적기</b> → ② 종류 맞히기 <b>🟢 빈칸</b> → <b>🟡 따라 적기</b> → <b>✏️ 정리 퀴즈</b> · 칸을 다 채우면 아래에 <b>다음 단계 안내</b>가 떠요 · 막히면 <b>📘 설명</b> · <b>🔍 한 줄씩 풀이</b> · 왼쪽 <b>위젯</b>을 보세요 · 마지막에 <b>견주어 보기</b>에 내 오렌지3 점수 적기</p>
+    <p class="howto"><b>오늘 순서</b> ① 숫자 맞히기 <b>🟢 빈칸</b>(선생님과 함께) → <b>🟡 따라 적기</b> → ② 종류 맞히기 <b>🟢 빈칸</b> → <b>🟡 따라 적기</b> → <b>📏 평가 지표</b> · <b>📈 성능 개선 · 과적합</b> · 칸을 다 채우면 아래에 <b>다음 단계 안내</b>가 떠요 · 막히면 <b>📘 설명</b> · <b>🔍 한 줄씩 풀이</b> · 왼쪽 <b>위젯</b>을 보세요 · 마지막에 <b>견주어 보기</b>에 내 오렌지3 점수 적기</p>
     <div class="bench">
       <section class="panel" aria-label="오렌지3 캔버스">
         <div class="panel-hd"><span class="dot" style="background:var(--orange)"></span>오렌지3 캔버스<span class="sp"></span><small>위젯을 눌러 보세요 · 연결하면 바로 계산</small></div>
@@ -416,9 +416,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; text
         <tr class="key"><td>MSE</td><td><b>M</b>ean <b>S</b>quared <b>E</b>rror<br><small>평균 제곱 오차</small></td><td><b>Error</b> 오차(진짜 − 예측) → <b>Squared</b> 제곱(± 부호를 없애고 크게 틀린 것에 벌을 더) → <b>Mean</b> 평균</td><td>틀린 만큼을 제곱해서 평균</td><td>↓ 0에 가깝게</td></tr>
         <tr><td>RMSE</td><td><b>R</b>oot <b>M</b>ean <b>S</b>quared <b>E</b>rror<br><small>평균 제곱근 오차</small></td><td>MSE 에 <b>Root</b>(√ 루트)를 씌움 → 제곱했던 단위가 원래대로(명² → 명)</td><td>«평균 약 ○명 빗나간다»</td><td>↓</td></tr>
         <tr><td>MAE</td><td><b>M</b>ean <b>A</b>bsolute <b>E</b>rror<br><small>평균 절대 오차</small></td><td><b>Absolute</b> 절댓값 — 부호만 떼고 틀린 크기 그대로 → 평균</td><td>틀린 크기의 평균(말하기 가장 쉬움)</td><td>↓</td></tr>
-        <tr><td>MAPE</td><td><b>M</b>ean <b>A</b>bsolute <b>P</b>ercentage <b>E</b>rror<br><small>평균 절대 백분율 오차</small></td><td><b>Percentage</b> 백분율 — 틀린 크기를 진짜 값으로 나눠 %로</td><td>«평균 ○% 빗나간다»</td><td>↓</td></tr>
         <tr class="key"><td>R² (R2)</td><td><b>R</b>-squared<br><small>결정계수 · Coefficient of Determination</small></td><td><b>R</b> = 상관계수 r(두 값이 함께 움직이는 정도, <b>R</b>elation)을 <b>²</b> 제곱한 값 · <b>Determination</b> 결정 = 정답이 달라지는 이유를 얼마나 «정해 주나(설명하나)»</td><td>값이 다른 이유를 몇 % 설명?<br><small>0.64 = 64% 설명(64% 맞힘 아님!)</small></td><td>↑ 1에 가깝게</td></tr>
-        <tr><td>CVRMSE</td><td><b>C</b>oefficient of <b>V</b>ariation of RMSE<br><small>변동계수 RMSE</small></td><td>RMSE 를 평균으로 나눈 <b>비율</b>(Coefficient of Variation = 평균에 견준 흩어짐)</td><td>«평균의 ○% 정도 빗나감»</td><td>↓</td></tr>
       </table></div>
       <h4 class="abh">🏷️ 종류 맞히기(분류) 모델</h4>
       <div class="mtbl"><table class="cmp mt-def abbr">
@@ -426,13 +424,9 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; text
         <tr class="key"><td>CA</td><td><b>C</b>lassification <b>A</b>ccuracy<br><small>분류 정확도</small></td><td><b>Classification</b> 분류 + <b>Accuracy</b> 정확도 → «분류를 얼마나 정확히 했나»</td><td>전체 중 맞힌 비율</td><td>↑ 1에 가깝게</td></tr>
         <tr class="key"><td>Prec</td><td><b>Prec</b>ision<br><small>정밀도</small></td><td><b>Precise</b> = 딱 맞는, 정밀한 🎯 — 과녁에 쏜 화살이 <b>딱 맞았나</b></td><td>«○이야!» 한 것 중 진짜 ○<br><small>헛방(헛경보)이 없나 · 스팸 거르기</small></td><td>↑</td></tr>
         <tr class="key"><td>Recall</td><td><b>Recall</b><br><small>재현율 · 민감도(Sensitivity)</small></td><td><b>Re-call</b> = 다시 불러내다, 기억해 내다 📣 — 진짜 ○들을 <b>빠짐없이 불러냈나</b></td><td>진짜 ○ 중 찾아낸 것<br><small>놓친 게 없나 · 병 찾기</small></td><td>↑</td></tr>
-        <tr><td>Spec</td><td><b>Spec</b>ificity<br><small>특이도</small></td><td><b>Specific</b> = 특정한 — 음성(아닌 것)을 <b>콕 집어</b> 아니라고 하나</td><td>진짜 음성 중 음성이라 한 것</td><td>↑</td></tr>
         <tr><td>F1</td><td><b>F1</b> score<br><small>F1 점수</small></td><td><b>F</b> = F-measure(측정값) 이름에서, <b>1</b> = 정밀도와 재현율을 <b>1 : 1</b>로 똑같이 중요하게 봄</td><td>정밀도 · 재현율을 합친 점수<br><small>둘 다 높아야 높음</small></td><td>↑ 1이 만점</td></tr>
-        <tr><td>MCC</td><td><b>M</b>atthews <b>C</b>orrelation <b>C</b>oefficient<br><small>매튜스 상관계수</small></td><td>만든 사람(<b>Matthews</b>) 이름 + <b>Correlation Coefficient</b> 상관계수 = 예측과 정답이 함께 맞아떨어지는 정도</td><td>네 칸(TP · FN · FP · TN)을 모두 본 점수</td><td>↑ −1 ~ 1</td></tr>
-        <tr><td>AUC</td><td><b>A</b>rea <b>U</b>nder the <b>C</b>urve<br><small>곡선 아래 넓이</small></td><td>ROC <b>Curve</b>(곡선) <b>Under</b>(아래) <b>Area</b>(넓이) — 그래프 아래가 넓을수록 잘 가름</td><td>기준을 어떻게 잡아도 잘 가르나<br><small>0.5 = 찍기, 1 = 완벽</small></td><td>↑</td></tr>
-        <tr><td>LogLoss</td><td><b>Log</b>arithmic <b>Loss</b><br><small>로그 손실</small></td><td><b>Log</b>(로그)로 계산한 <b>Loss</b>(잃은 점수) — 틀린 답에 큰 확신을 주면 크게 깎임</td><td>정답을 얼마나 자신 있게 맞혔나</td><td>↓ 0에 가깝게</td></tr>
       </table></div>
-      <p class="hint" style="margin:-2px 0 0">진한 줄(MSE · R² · CA · Prec · Recall)이 오늘 꼭 알아야 할 다섯 개예요. 나머지는 오렌지3 Test and Score 표에서 볼 수 있는 약자예요.</p>
+      <p class="hint" style="margin:-2px 0 0">위 여덟 개(MSE · RMSE · MAE · R² · CA · Prec · Recall · F1)가 꼭 알아야 할 평가 지표예요. 오렌지3 표에 보이는 다른 약자(AUC · MCC 등)는 몰라도 괜찮아요.</p>
 
       <h3 class="mh" id="m-reg">① 예측(회귀) 모델 — 숫자를 얼마나 가깝게 맞혔나 <span class="tm">청년 인구 · 선형 회귀</span></h3>
       <div class="mcard"><b>오차(잔차)</b> = 진짜 값 − 예측값 &nbsp; <span class="eq">e = y − ŷ</span> &nbsp; — 양수면 «덜 맞힘»(실제가 더 큼), 음수면 «더 맞힘». 모든 예측 지표는 이 <b>오차</b>를 모아서 만듭니다.</div>
@@ -441,9 +435,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; text
         <tr><td>MSE</td><td>평균제곱오차</td><td><span class="eq">MSE = <span class="fr"><span>Σ (y − ŷ)²</span><span>n</span></span></span></td><td>0에 가깝게 ↓</td><td>오차를 <b>제곱</b>해 평균 — 큰 실수에 벌을 크게 줌. 단위가 «명²»이라 혼자서는 크기를 느끼기 어렵고 <b>모델끼리 견줄 때</b> 씀</td></tr>
         <tr><td>RMSE</td><td>평균제곱근오차</td><td><span class="eq">RMSE = √MSE</span></td><td>0에 가깝게 ↓</td><td>MSE 에 루트 → 단위가 정답과 같아짐(명). «평균 <b>약 ○명</b> 빗나간다»</td></tr>
         <tr><td>MAE</td><td>평균절대오차</td><td><span class="eq">MAE = <span class="fr"><span>Σ |y − ŷ|</span><span>n</span></span></span></td><td>0에 가깝게 ↓</td><td>오차의 크기만 평균 — 가장 말하기 쉬움. «평균 ○명 빗나간다». 큰 실수에 덜 민감</td></tr>
-        <tr><td>MAPE</td><td>평균절대백분율오차</td><td><span class="eq">MAPE = <span class="fr"><span>100</span><span>n</span></span> × Σ <span class="fr"><span>|y − ŷ|</span><span>|y|</span></span> (%)</span></td><td>0에 가깝게 ↓</td><td>«실제 값의 평균 ○% 만큼 빗나간다» — 값의 크기가 서로 다른 데이터끼리 견줄 때. 실제 값이 0이면 못 씀</td></tr>
         <tr><td>R2</td><td>결정계수 R²</td><td><span class="eq">R² = 1 − <span class="fr"><span>Σ (y − ŷ)²</span><span>Σ (y − ȳ)²</span></span></span></td><td>1에 가깝게 ↑</td><td>정답이 <b>달라지는 정도</b>(평균 ȳ 에서 흩어진 정도)를 모델이 몇 % 설명하나. 1 = 완벽, 0 = 평균만 찍은 것과 같음, <b>0보다 작으면 평균 찍기보다 못함</b>. «64%를 맞혔다»가 아님!</td></tr>
-        <tr><td>CVRMSE</td><td>변동계수 RMSE</td><td><span class="eq">CVRMSE = <span class="fr"><span>RMSE</span><span>ȳ</span></span> × 100 (%)</span></td><td>0에 가깝게 ↓</td><td>RMSE 를 평균 크기로 나눔 — «평균의 ○% 정도 빗나간다». 오렌지3 표에서 켜서 볼 수 있음</td></tr>
       </table></div>
       <div class="tool2">
         <h4>🧮 직접 계산해 보기 — 숫자를 바꿔 보세요</h4>
@@ -466,11 +458,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; text
         <tr><td>CA</td><td>정확도(Classification Accuracy)</td><td><span class="eq"><span class="fr"><span>TP + TN</span><span>TP + TN + FP + FN</span></span></span></td><td>전체 중 맞힌 비율</td><td>양성 · 음성 개수가 비슷할 때. 한쪽이 아주 적으면 속음(아래 «함정»)</td></tr>
         <tr><td>Prec</td><td>정밀도(Precision)</td><td><span class="eq"><span class="fr"><span>TP</span><span>TP + FP</span></span></span></td><td>«양성이라고 한 것 중 진짜 양성은?»</td><td><b>헛경보가 곤란할 때</b> — 스팸 분류(정상 메일을 스팸함에 넣으면 못 봄)</td></tr>
         <tr><td>Recall</td><td>재현율(Recall) · 민감도</td><td><span class="eq"><span class="fr"><span>TP</span><span>TP + FN</span></span></span></td><td>«진짜 양성 중 찾아낸 것은?»</td><td><b>놓치면 안 될 때</b> — 암 진단 · 부적합 수질 · 화재 경보</td></tr>
-        <tr><td>Spec</td><td>특이도(Specificity)</td><td><span class="eq"><span class="fr"><span>TN</span><span>TN + FP</span></span></span></td><td>«진짜 음성 중 음성이라 한 것은?»</td><td>정상인 것을 정상이라 잘 거르는지(재현율의 음성 쪽 짝)</td></tr>
         <tr><td>F1</td><td>F1 점수</td><td><span class="eq">2 × <span class="fr"><span>정밀도 × 재현율</span><span>정밀도 + 재현율</span></span></span></td><td>정밀도와 재현율의 <b>조화 평균</b></td><td>둘 중 하나만 높은 «반쪽 모델»을 걸러 냄 — 둘 다 높아야 높음</td></tr>
-        <tr><td>MCC</td><td>매튜스 상관계수</td><td><span class="eq"><span class="fr"><span>TP·TN − FP·FN</span><span>√((TP+FP)(TP+FN)(TN+FP)(TN+FN))</span></span></span></td><td>네 칸을 모두 반영한 «예측과 정답의 상관»</td><td>−1 ~ 1. 1 = 완벽, 0 = 찍기 수준, 음수 = 거꾸로. 한쪽이 적은 데이터에서도 믿을 만함</td></tr>
-        <tr><td>AUC</td><td>ROC 곡선 아래 넓이</td><td>확률 순으로 줄 세웠을 때<br>진짜 양성이 음성보다 위에 올 확률</td><td>«기준선을 어떻게 잡든 얼마나 잘 가르나»</td><td>0.5 = 찍기, 1 = 완벽. 모델이 내는 <b>확률</b>로 계산(predict_proba) — 기준(0.5)을 바꿔도 덜 흔들리는 평가</td></tr>
-        <tr><td>LogLoss</td><td>로그 손실</td><td><span class="eq">− <span class="fr"><span>1</span><span>n</span></span> Σ log(정답에 준 확률)</span></td><td>«정답을 얼마나 자신 있게 맞혔나»</td><td>0에 가까울수록 좋음. 틀린 답에 큰 확신을 주면 크게 깎임</td></tr>
       </table></div>
       <div class="tool2">
         <h4>🧮 직접 계산해 보기 — 네 칸에 숫자를 넣어 보세요</h4>
@@ -491,24 +479,21 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; text
       <div class="mtbl"><table class="cmp mt-def kor">
         <tr><th>보이는 곳</th><th>뜻</th></tr>
         <tr><td>Model</td><td>꽂은 학습 위젯(Linear Regression · kNN · Tree …) — 여러 개를 꽂으면 줄이 늘어 한 표에서 견줌</td></tr>
-        <tr><td>예측 모델일 때</td><td><b>MSE · RMSE · MAE · R2</b> (설정에 따라 MAPE · CVRMSE 도). 표 머리글을 오른쪽 클릭하면 보일 열을 고를 수 있어요</td></tr>
-        <tr><td>분류 모델일 때</td><td><b>AUC · CA · F1 · Prec · Recall · MCC</b> (설정에 따라 Spec · LogLoss 도). 오렌지3 버전에 따라 기본으로 보이는 열이 조금 달라요</td></tr>
+        <tr><td>예측 모델일 때</td><td><b>MSE · RMSE · MAE · R2</b>. 표 머리글을 오른쪽 클릭하면 보일 열을 고를 수 있어요</td></tr>
+        <tr><td>분류 모델일 때</td><td><b>CA · F1 · Prec · Recall</b> (AUC · MCC 같은 열도 함께 보이지만 이 네 개를 읽으면 돼요)</td></tr>
         <tr><td>Target class</td><td><b>Average over classes</b> = 종마다 낸 값을 실제 개수로 가중 평균 · 특정 종을 고르면 «그 종 = 양성»으로 계산</td></tr>
         <tr><td>Test on test data</td><td>Data Sampler 의 <b>Remaining Data</b>(시험용)로 채점 — 코드의 <code>x_test · y_test</code></td></tr>
-        <tr><td>Cross validation</td><td>교차 검증 — 데이터를 k 조각으로 나눠 <b>돌아가며 한 조각씩 시험지</b>로 쓰고 점수를 평균. 시험지 운에 덜 흔들림(Number of folds = 조각 수)</td></tr>
-        <tr><td>Test on train data</td><td>공부한 문제로 시험 — 점수가 부풀려지니 <b>평가로 쓰면 안 됨</b>(과적합 확인용)</td></tr>
-        <tr><td>훈련 점수 vs 테스트 점수</td><td>훈련 0.99 · 테스트 0.75 → <b>과적합</b>(외웠다) · 둘 다 낮음 → <b>과소적합</b>(배울 것을 못 배움) · 둘 다 높고 비슷 → 잘 일반화</td></tr>
       </table></div>
 
       <h3 class="mh" id="m-pick">⑤ 어떤 지표를 볼까</h3>
       <div class="mcard pick">
         <p><b>숫자를 맞히는 모델</b> → 모델끼리 견줄 때 <b>MSE · RMSE</b>, 사람에게 설명할 때 <b>MAE · RMSE</b>(«평균 ○명 빗나감»), 얼마나 설명하는지 <b>R²</b>.</p>
-        <p><b>무엇인지 가려내는 모델</b> → 양쪽 개수가 비슷하면 <b>정확도</b>, <b>놓치면 큰일</b>이면 <b>재현율</b>, <b>헛경보가 곤란</b>하면 <b>정밀도</b>, 둘 다 중요하면 <b>F1</b>, 한쪽이 아주 적으면 <b>MCC · F1</b>.</p>
+        <p><b>무엇인지 가려내는 모델</b> → 양쪽 개수가 비슷하면 <b>정확도</b>, <b>놓치면 큰일</b>이면 <b>재현율</b>, <b>헛경보가 곤란</b>하면 <b>정밀도</b>, 둘 다 중요하면 <b>F1</b>, 한쪽이 아주 적으면 정확도만 믿지 말고 <b>재현율 · F1</b>.</p>
         <p><b>지표 하나만 보지 않기</b> — 정확도 99.9%여도 환자를 한 명도 못 찾을 수 있어요. 그리고 모델끼리는 <b>같은 데이터 · 같은 나누기 · 같은 지표</b>로 견줍니다.</p>
       </div>
       <h3 class="mh" id="m-eval">⑥ 평가 해석 — 보여 주며 설명하기 <span class="tm">선생님 화면 · 2차 정기고사 범위</span>
         <button type="button" class="btn" id="evBig" style="margin-left:8px">🖥 글자 크게</button></h3>
-      <p class="howto" style="margin-top:-2px">순서: <b>❶ 기준값 바꿔 보기</b> → <b>❷ 무엇을 놓치면 안 되나</b> → <b>❸ 정확도의 함정</b> → <b>❹ 어떤 데이터로 채점했나</b> → <b>❺ 개선 실험 원칙</b> · 답은 가려져 있어요 — 먼저 묻고 <b>👀 답 보기</b>.</p>
+      <p class="howto" style="margin-top:-2px">순서: <b>❶ 기준값 바꿔 보기</b> → <b>❷ 무엇을 놓치면 안 되나</b> → <b>❸ 정확도의 함정</b> · 답은 가려져 있어요 — 먼저 묻고 <b>👀 답 보기</b>.</p>
 
       <div class="tool2 ev" id="evTh">
         <h4>❶ 기준값(임계값)을 바꾸면 — 병 찾는 모델, 12명 <small class="evs">오분류표 · 정확도 · 정밀도 · 재현율이 함께 바뀌어요</small></h4>
@@ -537,18 +522,6 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; text
         <div class="mcard pick" id="evTrap" hidden>정확도는 A가 더 높지만 A는 <b>환자를 한 명도 못 찾아요</b>(재현율 0). 한쪽이 아주 적은 데이터에서는 <b>정확도만 믿지 말고</b> 재현율 · 정밀도(F1)를 함께 봐요. B는 헛경보 40명이 있지만 2차 검사로 걸러 낼 수 있어요.</div>
       </div>
 
-      <div class="tool2 ev">
-        <h4>❹ 어떤 데이터로 채점했나 — 훈련 점수 vs 테스트 점수 <small class="evs">오렌지3 Test on train data · 과적합</small></h4>
-        <table class="calc enc" style="max-width:520px"><tr><th>모델 (예시 숫자)</th><th>훈련 데이터 정확도</th><th>테스트 데이터 정확도</th></tr><tr><th>트리 (깊이 제한 없음)</th><td>1.00</td><td>0.71</td></tr><tr><th>트리 (깊이 3)</th><td>0.86</td><td>0.83</td></tr></table>
-        <p class="hint">❓ 어느 모델이 더 좋을까? 훈련 점수 1.00 은 믿어도 될까? <button type="button" class="btn evbtn" data-show="evTrain">👀 답 보기</button></p>
-        <div class="mcard pick" id="evTrain" hidden>공부한 문제로 다시 시험을 보면 <b>외운 답</b>이라 점수가 부풀려져요(오렌지3 <b>Test on train data</b>, 코드 <code>model.score(x_train, y_train)</code>). 성능은 학습에 쓰지 않은 <b>테스트 데이터</b>로 재요 → <b>깊이 3 트리</b>가 새 데이터에서 더 잘해요. 훈련 점수만 아주 높고 테스트 점수가 낮으면 <b>과적합</b>.</div>
-      </div>
-
-      <div class="tool2 ev">
-        <h4>❺ 개선 실험 원칙 — 무엇 때문에 좋아졌는지 알 수 있게 <small class="evs">수행평가 ② 노트북 5절과 같은 원칙</small></h4>
-        <div class="mcard" style="margin:0 0 8px"><b>① 한 번에 하나만 바꾸기</b> · <b>② 같은 테스트 데이터</b>(같은 나누기 · random_state) · <b>③ 같은 지표</b>로 견주기 · <b>④ 기준선</b>(가장 많은 쪽만 찍기 · 바꾸기 전 모델)과 비교하기</div>
-        <div class="evq" id="evExp"></div>
-      </div>
     </div>
   </div>
   <div id="implView" hidden>
@@ -577,7 +550,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; text
           <p class="hint" style="margin-top:0"><code>predict()</code> 는 집단 이름 <b>하나</b>, <code>predict_proba()</code> 는 집단마다 <b>확률</b>을 줍니다.</p>
           <pre class="code">pred  = ['virginica']
 proba = [0.02, 0.41, 0.57]   # setosa · versicolor · virginica</pre>
-          <p class="hint">가장 큰 0.57을 골랐지만 0.41과 차이가 작아요 — <b>«자신 없는 예측»</b>. 이런 행이 모인 곳이 두 집단의 <b>경계</b>이고, 틀린 예측도 대개 여기서 나옵니다. kNN 이라면 이웃 5개 중 virginica 3개 · versicolor 2개처럼 표가 갈린 경우예요. (AUC · LogLoss 는 이 확률로 계산 → 📏 평가 지표 탭)</p></div>
+          <p class="hint">가장 큰 0.57을 골랐지만 0.41과 차이가 작아요 — <b>«자신 없는 예측»</b>. 이런 행이 모인 곳이 두 집단의 <b>경계</b>이고, 틀린 예측도 대개 여기서 나옵니다. kNN 이라면 이웃 5개 중 virginica 3개 · versicolor 2개처럼 표가 갈린 경우예요.</p></div>
         <div class="tool2"><h4>숫자 — 잔차 읽기</h4>
           <p class="hint" style="margin-top:0">예측값과 실제값의 차이를 <b>잔차</b>(실제 − 예측)라고 합니다.</p>
           <pre class="code">실제 120 · 예측 112 → 잔차 +8  (덜 맞힘)
@@ -592,6 +565,47 @@ proba = [0.02, 0.41, 0.57]   # setosa · versicolor · virginica</pre>
       <div class="mcard pick say">우리 모델( <i></i> )은 테스트 데이터 <i></i> 개에서 <i></i>(지표)이 <i></i> 이다.
         기준선( <i></i> )보다 <i></i> 만큼 낫다. 다만 <i></i>(집단 · 구간)에서 자주 틀리므로 다음에는 <i></i> 을(를) 바꿔 보겠다.
         <p class="hint" style="margin:8px 0 0">예) 우리 모델(kNN, k = 5)은 테스트 데이터 30개에서 정확도가 0.967이다. 기준선(0.433)보다 0.53 만큼 낫다. 다만 versicolor · virginica 경계에서 틀리므로 다음에는 k 를 바꿔 보겠다.</p></div>
+    </div>
+  </div>
+  <div id="tuneView" hidden>
+    <div class="sect mt">
+      <h2>📈 성능 개선 · 과적합 — 용어 정리 <small>교과서 Ⅱ-05 모델 평가와 개선</small></h2>
+      <p class="howto">모델을 고쳐 성능을 높일 때 나오는 용어예요. <b>어떤 데이터로 채점했는지</b>와 <b>무엇을 바꿨는지</b>를 늘 함께 봅니다.</p>
+      <h3 class="mh" id="t-data">① 데이터를 세 가지로 나눠 써요</h3>
+      <div class="mtbl"><table class="cmp mt-def kor">
+        <tr><th>용어</th><th>뜻</th><th>오렌지3 · 코드에서</th></tr>
+        <tr><td>훈련 데이터</td><td>모델을 학습시키는(공부시키는) 데이터</td><td>Data Sampler 의 Data Sample · <code>x_train, y_train</code></td></tr>
+        <tr><td>검증 데이터</td><td>학습하는 중에 성능을 확인하는 데이터 — 설정값(하이퍼파라미터)을 고를 때 써요</td><td>교차 검증의 «돌아가며 시험지» 조각 · 딥러닝 <code>validation_data</code></td></tr>
+        <tr><td>테스트 데이터</td><td>학습에 쓰지 않고 따로 떼어 둔, <b>최종 평가용</b> 데이터</td><td>Remaining Data · Test on test data · <code>x_test, y_test</code></td></tr>
+        <tr><td>Test on train data</td><td>공부한 데이터로 다시 채점 — 외운 답이라 점수가 부풀려져 <b>평가로 쓰면 안 돼요</b>(과적합 확인용)</td><td><code>model.score(x_train, y_train)</code></td></tr>
+        <tr><td>교차 검증</td><td>데이터를 k 조각으로 나눠 <b>돌아가며 한 조각씩 시험지</b>로 쓰고 점수를 평균 — 시험지 운에 덜 흔들려요</td><td>Test and Score › Cross validation(Number of folds = 조각 수)</td></tr>
+      </table></div>
+
+      <h3 class="mh" id="t-fit">② 과적합 · 과소적합 · 일반화</h3>
+      <div class="mtbl"><table class="cmp mt-def kor">
+        <tr><th>용어</th><th>뜻</th><th>점수로 알아보기</th></tr>
+        <tr><td>과적합</td><td>훈련 데이터에는 잘 맞지만 <b>새 데이터에는 잘 맞지 않는</b> 상태 — 훈련 데이터를 외워 버림</td><td>훈련 점수는 아주 높은데 테스트 점수가 낮음 · 딥러닝 손실 그래프에서 테스트 손실이 다시 커짐</td></tr>
+        <tr><td>과소적합</td><td><b>훈련 데이터에도</b> 잘 맞지 않는 상태 — 배울 것을 못 배움</td><td>훈련 · 테스트 점수가 모두 낮음</td></tr>
+        <tr><td>일반화</td><td>처음 보는 데이터에도 잘 맞히는 것 — 모델을 만드는 목적</td><td>훈련 · 테스트 점수가 모두 높고 비슷함</td></tr>
+      </table></div>
+      <div class="mcard"><b>예)</b> 트리(깊이 제한 없음) 훈련 1.00 · 테스트 0.71 / 트리(깊이 3) 훈련 0.86 · 테스트 0.83 → 새 데이터에서는 <b>깊이 3 트리</b>가 더 잘해요. 깊이 제한 없는 트리는 과적합.<br>
+        <b>과적합을 줄이려면</b> 트리 깊이 줄이기 · kNN 의 k 늘리기 · 데이터 더 모으기 · (딥러닝) 테스트 손실이 가장 작을 때 멈추기(조기 종료)<br>
+        <b>과소적합이면</b> 속성(입력 열) 더 넣기 · 조금 더 복잡한 모델 써 보기</div>
+
+      <h3 class="mh" id="t-param">③ 파라미터와 하이퍼파라미터</h3>
+      <div class="mtbl"><table class="cmp mt-def kor">
+        <tr><th>용어</th><th>뜻</th><th>예</th></tr>
+        <tr><td>파라미터</td><td><b>학습으로</b> 정해지는 값</td><td>선형 회귀의 기울기 · 절편, 신경망의 가중치 · 편향</td></tr>
+        <tr><td>하이퍼파라미터</td><td><b>학습 전에 사람이</b> 정하는 값 — 바꿔 가며 성능을 높여요</td><td>kNN 의 k(Number of neighbors) · 트리 깊이 · 학습률 · 에포크</td></tr>
+      </table></div>
+
+      <h3 class="mh" id="t-exp">④ 성능 개선 실험</h3>
+      <div class="mtbl"><table class="cmp mt-def kor">
+        <tr><th>용어</th><th>뜻</th></tr>
+        <tr><td>기준선</td><td>성능을 견줄 때 쓰는 가장 단순한 모델의 점수 — 오렌지3 <b>Constant</b>(가장 많은 값으로만 답하기) · 바꾸기 전 모델</td></tr>
+        <tr><td>개선 실험</td><td><b>가설</b>(무엇을 바꾸면 나아질까) → <b>조작</b>(한 가지 바꾸기) → <b>전 · 후 비교</b> → <b>해석</b></td></tr>
+      </table></div>
+      <div class="mcard"><b>공정하게 견주는 원칙</b> — ① <b>한 번에 하나만</b> 바꾸기(둘을 한꺼번에 바꾸면 무엇 때문에 달라졌는지 알 수 없어요) · ② <b>같은 테스트 데이터</b>(같은 나누기 · random_state) · ③ <b>같은 지표</b>로 견주기 · ④ <b>기준선</b>과 비교하기</div>
     </div>
   </div>
   <div id="quizView" hidden>
@@ -1773,7 +1787,7 @@ function nextStepHtml(){
   var b = function(lab, attr){ return '<button type="button" class="btn pri" ' + attr + '>' + lab + '</button>'; }, h;
   if(MODE === 'blank') h = '🎉 <b>' + (cur === 'reg' ? '① 숫자 맞히기' : '② 종류 맞히기') + ' 빈칸 완성!</b> 이번엔 같은 코드를 <b>직접 따라 적어</b> 볼까요? 손으로 쓰면 더 오래 기억나요.' + b('🟡 따라 적기로 →', 'data-gomode="copy"');
   else if(MODE === 'copy' && cur === 'reg') h = '🎉 <b>① 숫자 맞히기 끝!</b> 이제 <b>② 종류 맞히기(붓꽃)</b>로 가요 — 모델 한 줄만 바뀌는 걸 찾아보세요.' + b('② 붓꽃 🟢 빈칸 시작 →', 'data-gotab="cls"');
-  else if(MODE === 'copy') h = '🎉 <b>오늘 실습 끝!</b> 점수 읽는 법은 <b>📏 평가 지표</b>, 마무리는 <b>✏️ 정리 퀴즈</b>(한 줄 스스로 적기 포함)로!' + b('✏️ 정리 퀴즈 →', 'data-gotab="quiz"') + b('📏 평가 지표 →', 'data-gotab="metric"');
+  else if(MODE === 'copy') h = '🎉 <b>오늘 실습 끝!</b> 점수 읽는 법은 <b>📏 평가 지표</b>, 마무리는 <b>📈 성능 개선 · 과적합</b>(한 줄 스스로 적기 포함)로!' + b('✏️ 정리 퀴즈 →', 'data-gotab="quiz"') + b('📏 평가 지표 →', 'data-gotab="metric"');
   else h = '🎉 <b>스스로 적기 완성!</b> 코드를 보지 않고 다 썼어요. 대단해요!' + (cur === 'reg' ? b('② 붓꽃으로 →', 'data-gotab="cls"') : '');
   return '<div class="nextstep">' + h.replace('<button', '<br><button') + '</div>';
 }
@@ -1890,17 +1904,15 @@ function drawRegCalc(){
   if(!y.length || y.length !== p.length || y.concat(p).some(isNaN)){ out.innerHTML = '<div class="alert">실제값과 예측값의 개수가 같아야 해요(숫자를 쉼표로 구분).</div>'; return; }
   var n = y.length, ym = y.reduce(function(a, b){ return a + b; }, 0) / n, se = 0, ae = 0, ape = 0, st = 0, rows = '';
   y.forEach(function(v, i){ var e = v - p[i]; se += e * e; ae += Math.abs(e); ape += v ? Math.abs(e) / Math.abs(v) : NaN; st += (v - ym) * (v - ym);
-    rows += '<tr><td>' + (i + 1) + '</td><td>' + fx(v, 2) + '</td><td>' + fx(p[i], 2) + '</td><td>' + (e > 0 ? '+' : '') + fx(e, 2) + '</td><td>' + fx(e * e, 2) + '</td><td>' + fx(Math.abs(e), 2) + '</td><td>' + fx(Math.abs(e) / Math.abs(v) * 100, 1) + '%</td><td>' + fx((v - ym) * (v - ym), 2) + '</td></tr>'; });
+    rows += '<tr><td>' + (i + 1) + '</td><td>' + fx(v, 2) + '</td><td>' + fx(p[i], 2) + '</td><td>' + (e > 0 ? '+' : '') + fx(e, 2) + '</td><td>' + fx(e * e, 2) + '</td><td>' + fx(Math.abs(e), 2) + '</td><td>' + fx((v - ym) * (v - ym), 2) + '</td></tr>'; });
   var mse = se / n, rmse = Math.sqrt(mse), mae = ae / n, mape = ape / n * 100, r2 = 1 - se / st;
-  out.innerHTML = '<div class="mtbl"><table class="calc"><tr><th>#</th><th>실제 y</th><th>예측 ŷ</th><th>오차 e = y − ŷ</th><th>e²</th><th>|e|</th><th>|e| ÷ |y|</th><th>(y − ȳ)²</th></tr>' + rows +
-    '<tr class="sum"><td>합</td><td colspan="3">n = ' + n + ' · 평균 ȳ = ' + fx(ym, 2) + '</td><td>' + fx(se, 2) + '</td><td>' + fx(ae, 2) + '</td><td>' + fx(ape * 100, 1) + '%</td><td>' + fx(st, 2) + '</td></tr></table></div>' +
+  out.innerHTML = '<div class="mtbl"><table class="calc"><tr><th>#</th><th>실제 y</th><th>예측 ŷ</th><th>오차 e = y − ŷ</th><th>e²</th><th>|e|</th><th>(y − ȳ)²</th></tr>' + rows +
+    '<tr class="sum"><td>합</td><td colspan="3">n = ' + n + ' · 평균 ȳ = ' + fx(ym, 2) + '</td><td>' + fx(se, 2) + '</td><td>' + fx(ae, 2) + '</td><td>' + fx(st, 2) + '</td></tr></table></div>' +
     '<div class="steps2">' +
     '<div><b>MSE</b> = ' + frac('Σ e²', 'n') + ' = ' + frac(fx(se, 2), n) + ' = <b class="v">' + fx(mse, 3) + '</b><small>오차를 제곱해 평균 — 단위가 «정답²»</small></div>' +
     '<div><b>RMSE</b> = √MSE = √' + fx(mse, 3) + ' = <b class="v">' + fx(rmse, 3) + '</b><small>«평균 약 ' + fx(rmse, 1) + ' 만큼 빗나간다» — 정답과 같은 단위</small></div>' +
     '<div><b>MAE</b> = ' + frac('Σ |e|', 'n') + ' = ' + frac(fx(ae, 2), n) + ' = <b class="v">' + fx(mae, 3) + '</b><small>오차 크기의 평균 — 큰 실수에 덜 민감해서 RMSE 보다 작거나 같아요</small></div>' +
-    '<div><b>MAPE</b> = ' + frac('100', 'n') + ' × Σ ' + frac('|e|', '|y|') + ' = ' + frac('100', n) + ' × ' + fx(ape, 4) + ' = <b class="v">' + fx(mape, 2) + '%</b><small>실제 값의 평균 ' + fx(mape, 1) + '% 만큼 빗나감</small></div>' +
-    '<div><b>R²</b> = 1 − ' + frac('Σ (y − ŷ)²', 'Σ (y − ȳ)²') + ' = 1 − ' + frac(fx(se, 2), fx(st, 2)) + ' = <b class="v">' + fx(r2, 3) + '</b><small>값이 달라지는 정도의 ' + fx(r2 * 100, 1) + '%를 설명' + (r2 < 0 ? ' — 0보다 작으면 평균만 찍는 것보다 못해요!' : '') + '</small></div>' +
-    '<div><b>CVRMSE</b> = ' + frac('RMSE', 'ȳ') + ' × 100 = ' + frac(fx(rmse, 3), fx(ym, 2)) + ' × 100 = <b class="v">' + fx(rmse / ym * 100, 2) + '%</b><small>평균 크기에 견준 오차</small></div></div>';
+    '<div><b>R²</b> = 1 − ' + frac('Σ (y − ŷ)²', 'Σ (y − ȳ)²') + ' = 1 − ' + frac(fx(se, 2), fx(st, 2)) + ' = <b class="v">' + fx(r2, 3) + '</b><small>값이 달라지는 정도의 ' + fx(r2 * 100, 1) + '%를 설명' + (r2 < 0 ? ' — 0보다 작으면 평균만 찍는 것보다 못해요!' : '') + '</small></div></div>';
 }
 function drawRegOurs(){
   var o = orange('reg'), D = DATA.youth, yi = D.cols.indexOf('청년'), ym = D.rows.reduce(function(a, r){ return a + r[yi]; }, 0) / D.rows.length, box = document.getElementById('mRegOurs');
@@ -1924,9 +1936,7 @@ function drawClsCalc(){
       '<small>모델은 기준선보다 나아야 의미가 있어요.' + (acc - base < 0.03 ? ' <b style="color:var(--bad)">기준선과 거의 같아 «많은 쪽으로 찍기»보다 낫다고 하기 어려워요.</b>' : '') + '</small></div>' +
     '<div><b>Prec 정밀도</b> = ' + frac('TP', 'TP + FP') + ' = ' + frac(TP, TP + ' + ' + FP) + ' = <b class="v">' + fx(pr, 3) + '</b><small>양성이라고 한 ' + (TP + FP) + '개 중 진짜 양성 ' + TP + '개</small></div>' +
     '<div><b>Recall 재현율</b> = ' + frac('TP', 'TP + FN') + ' = ' + frac(TP, TP + ' + ' + FN) + ' = <b class="v">' + fx(rc, 3) + '</b><small>진짜 양성 ' + (TP + FN) + '개 중 찾아낸 것 ' + TP + '개 — ' + FN + '개를 놓침</small></div>' +
-    '<div><b>Spec 특이도</b> = ' + frac('TN', 'TN + FP') + ' = ' + frac(TN, TN + ' + ' + FP) + ' = <b class="v">' + fx(sp, 3) + '</b></div>' +
     '<div><b>F1</b> = 2 × ' + frac('정밀도 × 재현율', '정밀도 + 재현율') + ' = 2 × ' + frac(fx(pr, 3) + ' × ' + fx(rc, 3), fx(pr, 3) + ' + ' + fx(rc, 3)) + ' = <b class="v">' + fx(f1, 3) + '</b></div>' +
-    '<div><b>MCC</b> = ' + frac('TP·TN − FP·FN', '√((TP+FP)(TP+FN)(TN+FP)(TN+FN))') + ' = ' + frac(TP + '·' + TN + ' − ' + FP + '·' + FN, '√(' + (TP + FP) + '·' + (TP + FN) + '·' + (TN + FP) + '·' + (TN + FN) + ')') + ' = <b class="v">' + fx(mcc, 3) + '</b></div>' +
     (TP === 0 && FN > 0 && acc > 0.9 ? '<div class="alert">정확도는 ' + fx(acc * 100, 1) + '% 인데 재현율이 0 — 찾아야 할 양성을 하나도 못 찾았어요. 그래서 정확도 하나만 보면 속습니다!</div>' : '') + '</div>';
 }
 function drawMulti(){
@@ -1983,7 +1993,7 @@ function evQs(id, list, pick){
       '<div class="pact"><button type="button" class="btn evbtn" data-show="' + id + i + '">👀 답 보기</button></div><div class="fb" id="' + id + i + '" hidden>✅ ' + (pick ? '<b>' + x[1] + '</b> — ' + x[2] : x[1]) + '</div></div>';
   }).join('');
 }
-function drawEval(){ drawEvTh(); evQs('evSit', EVS, true); evQs('evExp', EVX, false); }
+function drawEval(){ drawEvTh(); evQs('evSit', EVS, true); }
 (function(){
   var sec = document.getElementById('metricView');
   sec.addEventListener('input', function(e){ if(e.target.id === 'thR') drawEvTh(); });
@@ -2011,8 +2021,8 @@ document.getElementById('metricView').addEventListener('click', function(e){
 var IP = [
   ['문제와 정답 정하기', '분류인가 예측인가, 무엇이 정답 열(y)인가를 먼저 한 문장으로.', '# 붓꽃의 종(y)을 꽃잎 · 꽃받침 크기(x)로 맞힌다 → 분류', '(계획서) · File 의 Role: target', '정답 열을 정하지 않고 시작하면 4걸음에서 막힙니다.'],
   ['데이터 불러오기 · 살펴보기', '행과 열의 수, 자료형, 빈칸, 평균 · 최솟값 · 최댓값을 먼저 봅니다.', "import pandas as pd\ndf = pd.read_csv(주소 + 'iris.csv')\ndf.info()        # 행 수 · 열 이름 · 빈칸\ndf.describe()    # 평균 · 최솟값 · 최댓값", 'File · Data Table · Feature Statistics', '열 이름에 띄어쓰기가 있으면 KeyError — df.columns 부터 확인(붓꽃은 «꽃잎 길이»).'],
-  ['전처리', '빈칸 · 중복 · 이상치 처리, 범주를 숫자로, 필요하면 정규화.', "df = df.dropna()            # 결측 행 지우기\ndf = df.drop_duplicates()   # 중복 지우기\n# (kNN · 신경망) 정규화\nfrom sklearn.preprocessing import StandardScaler", 'Impute · Preprocess · Continuize', '지운 행 수를 기록하세요(n 이 줄어듦). 정규화는 훈련 데이터 기준으로.'],
-  ['속성 x 와 정답 y 나누기', '힌트로 쓸 열(독립변수)과 맞힐 열(종속변수)을 나눕니다.', "x = df[['꽃잎 길이', '꽃잎 너비']]   # 두 겹 대괄호 = 열 여러 개\ny = df['종']", 'File 의 Role (feature / target) · Select Columns', '정답 열을 x 에 같이 넣으면 «답을 보고 푸는» 모델(데이터 누수) — 점수가 비정상적으로 1.0.'],
+  ['전처리', '빈칸 · 중복 · 이상치 처리, 범주를 숫자로, 필요하면 정규화.', "df = df.dropna()            # 결측 행 지우기\ndf = df.drop_duplicates(keep='first')   # 중복 지우기(keep: 'first' 처음 · 'last' 마지막 · False 모두 지움)\ndf = df.drop('번호', axis=1)   # 열 지우기(axis=1 열 · axis=0 행)\n# (kNN · 신경망) 정규화\nfrom sklearn.preprocessing import StandardScaler", 'Impute · Preprocess · Continuize', '지운 행 수를 기록하세요(n 이 줄어듦). 열을 지울 때는 axis=1, 행을 지울 때는 axis=0. 정규화는 훈련 데이터 기준으로.'],
+  ['속성 x 와 정답 y 나누기', '힌트로 쓸 열(독립변수)과 맞힐 열(종속변수)을 나눕니다. 정답과의 상관계수(df.corr())로 속성을 살펴볼 수 있지만, 상관이 높다고 원인이라는 뜻은 아니에요(함께 움직일 뿐).', "x = df[['꽃잎 길이', '꽃잎 너비']]   # 두 겹 대괄호 = 열 여러 개\ny = df['종']", 'File 의 Role (feature / target) · Select Columns', '정답 열을 x 에 같이 넣으면 «답을 보고 푸는» 모델(데이터 누수) — 점수가 비정상적으로 1.0.'],
   ['훈련 · 테스트 나누기', '공부할 데이터와 시험 볼 데이터를 나눕니다. 테스트는 마지막까지 봉인.', "from sklearn.model_selection import train_test_split\nx_train, x_test, y_train, y_test = train_test_split(\n    x, y, test_size=0.2, random_state=10, stratify=y)", 'Data Sampler (80% / 20%)', 'stratify=y 를 주면 집단 비율이 양쪽에 똑같이 — 적은 집단이 테스트에서 사라지지 않아요.'],
   ['모델 만들고 학습', '알고리즘과 설정값(하이퍼파라미터)을 정해 훈련 데이터로만 fit.', "from sklearn.neighbors import KNeighborsClassifier\nmodel = KNeighborsClassifier(n_neighbors=5)\nmodel.fit(x_train, y_train)", 'kNN · Tree · Logistic Regression … → Test and Score 에 꽂기', 'fit 에 x_test 를 넣으면 시험 문제를 미리 보여 준 셈.'],
   ['예측', '테스트 데이터로 맞혀 봅니다. 분류면 확률도 볼 수 있어요.', "Predicted = model.predict(x_test)\nproba = model.predict_proba(x_test)   # 분류만", 'Predictions', '새 데이터도 같은 열 · 같은 순서 · 같은 전처리로 넣어야 해요.'],
@@ -2029,7 +2039,7 @@ function drawIP(){
     '<div class="nav2"><button type="button" class="btn" data-ipgo="-1"' + (ipCur ? '' : ' disabled') + '>◀ 이전 걸음</button><button type="button" class="btn" data-ipgo="1"' + (ipCur < IP.length - 1 ? '' : ' disabled') + '>다음 걸음 ▶</button></div></div>';
 }
 var IQ = [
-  ['약수터 100곳 중 부적합은 5곳뿐입니다. 모델 정확도가 0.95입니다.', ['아주 좋은 모델이다', '모두 «적합»이라 찍어도 0.95 — 부적합 재현율부터 봐야 한다', '데이터가 너무 많다'], 1, '<b>기준선</b>(많은 쪽으로 찍기)이 0.95입니다. 부적합을 하나도 못 찾아도 0.95가 나와요. 적은 집단이 중요하면 재현율 · F1 · MCC 를 봅니다.'],
+  ['약수터 100곳 중 부적합은 5곳뿐입니다. 모델 정확도가 0.95입니다.', ['아주 좋은 모델이다', '모두 «적합»이라 찍어도 0.95 — 부적합 재현율부터 봐야 한다', '데이터가 너무 많다'], 1, '<b>기준선</b>(많은 쪽으로 찍기)이 0.95입니다. 부적합을 하나도 못 찾아도 0.95가 나와요. 적은 집단이 중요하면 재현율 · F1 을 봅니다.'],
   ['훈련 점수 0.99, 테스트 점수 0.74입니다.', ['과적합 — 훈련 데이터를 외웠다', '과소적합 — 너무 단순하다', '테스트 데이터가 잘못됐다'], 0, '공부한 문제만 잘 푸는 상태입니다. 트리 깊이 줄이기 · k 늘리기 · 데이터 보강으로 고쳐요.'],
   ['훈련 0.61, 테스트 0.60입니다.', ['과적합이다', '과소적합 — 특성이 부족하거나 모델이 너무 단순하다', '완벽하게 일반화했다'], 1, '둘 다 낮고 차이도 없으면 배울 것을 못 배운 것. 특성을 더 넣거나 조금 더 복잡한 모델을 시험해요.'],
   ['R²가 0.64입니다.', ['테스트 데이터의 64%를 맞혔다', '값이 달라지는 정도의 64%를 모델이 설명한다', '오차가 64이다'], 1, 'R² 는 «맞힌 비율»이 아닙니다. 평균으로만 찍을 때보다 오차가 얼마나 줄었는지예요.'],
@@ -2109,8 +2119,9 @@ document.querySelector('.tabs').addEventListener('click', function(e){
   var b = e.target.closest('.tab'); if(!b) return;
   [].forEach.call(document.querySelectorAll('.tab'), function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
   var t = b.dataset.t;
-  document.getElementById('benchView').hidden = t === 'quiz' || t === 'metric' || t === 'impl'; document.getElementById('quizView').hidden = t !== 'quiz'; document.getElementById('metricView').hidden = t !== 'metric'; document.getElementById('implView').hidden = t !== 'impl';
+  document.getElementById('benchView').hidden = t === 'quiz' || t === 'metric' || t === 'impl' || t === 'tune'; document.getElementById('quizView').hidden = t !== 'quiz'; document.getElementById('tuneView').hidden = t !== 'tune'; document.getElementById('metricView').hidden = t !== 'metric'; document.getElementById('implView').hidden = t !== 'impl';
   if(t === 'quiz'){ drawQuiz(); return; }
+  if(t === 'tune') return;
   if(t === 'metric'){ drawMetric(); return; }
   if(t === 'impl'){ drawImpl(); return; }
   cur = t; selW = null; document.getElementById('nbName').textContent = '02_model.ipynb · ' + (t === 'reg' ? '① 숫자 맞히기' : '② 종류 맞히기');
@@ -2131,7 +2142,7 @@ if(TEACH){
   [].forEach.call(document.querySelectorAll('#quizView h2, #implView h2'), function(h){ h.insertAdjacentHTML('beforeend', '<span class="tbadge">교사용 · 답 채움</span>'); });
 }
 var hashEval = /^#(eval|m-eval)$/.test(location.hash);
-var hashT = hashEval ? 'metric' : (location.hash.match(/^#(reg|cls|quiz|metric|impl)$/) || [])[1];
+var hashT = hashEval ? 'metric' : (location.hash.match(/^#(reg|cls|metric|impl|tune)$/) || [])[1];
 (function(){ var m = (location.search.match(/[?&]mode=(view|blank|copy|self)\b/) || [])[1] || (TEACH ? 'view' : store('o2c_mode')); MODE = m && MODES[m] ? m : 'blank'; })();
 drawSteps(); refresh();
 if(hashT && hashT !== 'reg') document.querySelector('.tab[data-t="' + hashT + '"]').click();
