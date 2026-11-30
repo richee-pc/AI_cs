@@ -1338,6 +1338,15 @@ if('IntersectionObserver' in window){
 });
 })();
 </script>
+<script>
+/* 교사용(?t=1): 실습 창 단추를 정답 화면(?t=1)으로 */
+(function(){
+  if(!/[?&]t=1(&|$)/.test(location.search)) return;
+  [].forEach.call(document.querySelectorAll('.s3-btn'), function(a){
+    var h = a.getAttribute('href'); if(/^(prep|orange|deep)[.]html$/.test(h)){ a.setAttribute('href', h + '?t=1'); a.insertAdjacentHTML('beforeend', ' <small>(교사용 · 정답)</small>'); }
+  });
+})();
+</script>
 <link rel="stylesheet" href="polish.css?v=30167133">
 <script src="polish.js?v=4d3812ad"></script>
 </body>
