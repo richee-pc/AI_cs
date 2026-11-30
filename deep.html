@@ -395,6 +395,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; text
 .gpick > div{background:var(--code-bg); border:1px solid var(--line-soft); border-radius:8px; padding:6px}
 .lgd{font-size:12px; color:var(--muted); margin:4px 0 0}
 .lgd i{display:inline-block; width:14px; height:3px; vertical-align:middle; margin:0 4px 0 8px}
+
 </style>
 </head>
 <body>
@@ -746,10 +747,20 @@ function drawTrail(){
   }).join('');
 }
 function counts(){ var n = 0, N = 0; CELLS.forEach(function(c, i){ if(c.text || c.given) return; N++; if(SOLVED[akey(i)] === plain(c.code)) n++; }); return [n, N]; }
+/* ── 한 줄씩 풀이: 칸을 완성하기 전에는 코드 대신 «n번째 줄»만(답이 보이지 않게) ── */
+var LEX = {"imp": [["import pandas as pd", "표를 다루는 도구 <b>pandas</b> 를 꺼내 <b>pd</b> 라는 짧은 별명을 붙여요."], ["from tensorflow import keras", "딥러닝 도구 상자 <b>텐서플로</b>에서 층을 블록처럼 쌓게 해 주는 <b>keras</b> 를 꺼내요."], ["import matplotlib.pyplot as plt", "<b>그래프 그리는 도구</b>를 <b>plt</b> 라는 별명으로 꺼내요."]], "load": [["주소 = '…'", "데이터 파일이 있는 <b>인터넷 주소</b>를 «주소»라는 상자에 넣어 둬요."], ["df = pd.…(주소 + 'mushrooms.csv')", "버섯 표 파일을 열어서 <b>df</b>(표)라고 이름 붙여요."], ["df.info()", "표 <b>건강검진</b> — 몇 줄인지, 칸 이름, 빈칸 수, 자료형(object = 글자)을 한 번에 알려 줘요."]], "enc": [["from sklearn.preprocessing import LabelEncoder", "<b>글자를 번호로 바꾸는 도구</b>를 꺼내요."], ["le = LabelEncoder()", "번호 붙이는 도구를 하나 만들어 <b>le</b> 라고 불러요."], ["x_values = list(df.columns.values)", "표의 <b>칸 이름</b>을 목록으로 모아요."], ["for i in x_values:", "칸 이름을 <b>하나씩 꺼내</b> 아래 줄을 되풀이해요."], ["    df[i] = le.fit_transform(df[i])", "그 칸의 글자를 알파벳 순서대로 <b>0, 1, 2, …</b> 번호로 바꿔 덮어써요."], ["x = df.iloc[:, 1:]", "<b>모든 줄 · 1번 칸부터 끝까지</b> → 특징 22개를 <b>x</b>(문제)에 담아요."], ["y = df.iloc[:, 0]", "<b>0번 칸</b>(먹는 버섯 0 · 독버섯 1)을 <b>y</b>(정답)에 담아요."], ["x.shape, y.shape", "<b>(줄 수, 칸 수)</b> 크기 확인 — 줄 수가 같아야 문제와 답의 짝이 맞아요."]], "split": [["from sklearn.model_selection import train_test_split", "<b>공부용 · 시험용으로 나누는</b> 도구를 꺼내요."], ["x_train, x_test, y_train, y_test = …(x, y, test_size = …, random_state = 10)", "나눈 결과 <b>네 덩어리</b>를 왼쪽 이름 네 개가 차례로 받아요(공부 문제 · 시험 문제 · 공부 답 · 시험 답). <b>test_size</b> 는 시험용 비율, <b>random_state</b> 는 섞는 방법 번호예요."], ["x_train.shape, x_test.shape", "공부용 · 시험용이 몇 줄인지 확인 — 둘을 더하면 전체 줄 수!"]], "model": [["model = keras.…()", "층을 <b>차례로 쌓을 빈 틀</b>(모델)을 만들어 <b>model</b> 이라고 불러요."], ["model.add(keras.layers.Dense(64, activation = …))", "<b>첫 번째 은닉층</b>을 얹어요 — 노드 64개, 활성화 함수는 0보다 작으면 0으로 바꾸는 함수."], ["model.add(keras.layers.Dense(8, activation = 'relu'))", "<b>두 번째 은닉층</b> — 노드 8개. 은닉층이 여러 겹이라 «깊은(deep)» 학습이에요."], ["model.add(keras.layers.Dense(…, activation = …))", "<b>출력층</b> — 둘 중 하나를 맞히는 <b>이진 분류</b>에 맞게 노드 수와 활성화 함수를 정해요(아래 🎯 짝 표)."]], "compile": [["model.compile(optimizer = …, loss = …, metrics = 'accuracy')", "<b>학습 방법 정하기</b> — optimizer 는 <b>가중치를 고치는 방법</b>, loss 는 <b>틀린 정도를 재는 식</b>(이진 분류용), metrics 는 사람이 볼 점수(정확도)."]], "fit": [["history = model.fit(x_train, y_train, … = 15, … = 256)", "<b>공부시키기</b> — 공부용 데이터 전체를 <b>15바퀴</b> 돌고, <b>256개씩 묶어</b> 볼 때마다 가중치를 한 번 고쳐요. 학습 기록은 <b>history</b> 에 담아요."]], "plot": [["plt.plot(history.history['loss'])", "에포크마다 기록한 <b>손실</b>을 선으로 그려요."], ["plt.xlabel('epoch')", "가로축 이름 — <b>에포크</b>(몇 바퀴째)."], ["plt.ylabel('loss')", "세로축 이름 — <b>손실</b>(틀린 정도)."], ["plt.show()", "그래프를 화면에 보여 줘요."]], "eval": [["model.…(x_test, y_test)", "<b>시험 보기</b> — 숨겨 둔 <b>시험용 문제와 답</b>으로 손실과 정확도를 재요."]], "mm": [["from sklearn.preprocessing import …", "값의 범위를 <b>0~1로 맞추는 도구</b>를 꺼내요."], ["scaler = …()", "정규화 도구를 하나 만들어 <b>scaler</b> 라고 불러요."], ["scaler.…(x_train)", "<b>공부용 데이터로만</b> 열마다 최솟값 · 최댓값(기준)을 재요."], ["x_train = scaler.…(x_train)", "그 기준으로 공부용 값을 <b>(값 − 최솟값) ÷ (최댓값 − 최솟값)</b>으로 바꿔요."], ["x_test = scaler.transform(x_test)", "시험용도 <b>같은 기준</b>으로 바꿔요."], ["x_train[0]", "첫 번째 버섯의 바뀐 값 22개를 확인해요."]]};
+var LEXOPEN = true;
+function lexHtml(i, c){
+  var L = LEX[c.run]; if(!L || !L.length) return '';
+  var open = isSolved(i, c);
+  return '<details class="lex"' + (LEXOPEN ? ' open' : '') + '><summary>🔍 한 줄씩 풀이' + (open ? '' : ' <small>(완성하면 코드도 함께 보여요)</small>') + '</summary><ol>' +
+    L.map(function(x, k){ return '<li>' + (open ? '<code>' + esc(x[0]) + '</code>' : '<span class="ln">' + (k + 1) + '번째 줄</span>') + '<span>' + x[1] + '</span></li>'; }).join('') + '</ol></details>';
+}
 function drawModeBar(){
   var k = counts();
   document.getElementById('modeBar').innerHTML = Object.keys(MODES).map(function(m){
     return '<button type="button" class="mode' + (m === MODE ? ' on' : '') + '" data-mode="' + m + '" aria-pressed="' + (m === MODE) + '">' + MODES[m] + '</button>'; }).join('') +
+    '<button type="button" class="mode lexbtn" data-lex="1" aria-pressed="' + LEXOPEN + '">🔍 풀이 ' + (LEXOPEN ? '접기' : '펴기') + '</button>' +
     (MODE === 'view' ? '<small>선생님 화면 · 완성 코드를 보며 설명 · ▶ 실행</small>' : '<small>완성 <b>' + k[0] + ' / ' + k[1] + '</b>칸' + (k[0] === k[1] ? ' 🎉' : '') + '</small>');
 }
 function nextStepHtml(){
@@ -774,7 +785,7 @@ function drawNb(){
       '<div class="cell' + (on ? ' hl' : '') + (lock ? ' lock' : '') + '" data-i="' + i + '" data-w="' + c.ws[0] + '" tabindex="0">' +
       '<div class="gut"><button class="run" type="button" data-run="' + i + '" aria-label="' + (i + 1) + '번 칸 실행"' + (lock ? ' title="칸을 먼저 완성하세요"' : '') + '>▶</button><span class="cnt">[' + (RT && RT.cnt[i] ? RT.cnt[i] : ' ') + ']</span></div>' +
       '<div class="src"><div class="ctag">' + c.ws.map(function(w){ return '<span class="chip ' + (w === 'data' || w === 'in' ? 'data' : w === 'compile' || w === 'fit' || w === 'eval' ? 'eval' : 'model') + '">' + INFOW[w][0].split(' — ')[0] + '</span>'; }).join('') + '</div>' +
-      codeEditor(i, c) + out + '</div></div>';
+      codeEditor(i, c) + lexHtml(i, c) + out + '</div></div>';
   }).join('') + nextStepHtml();
   drawModeBar(); drawTrail();
 }
@@ -863,7 +874,7 @@ document.getElementById('nb').addEventListener('keydown', function(e){
   var c = tg.closest && tg.closest('.cell'); if(!c || tg.closest('button')) return;
   if(e.key === 'Enter' && e.shiftKey){ e.preventDefault(); runCell(+c.dataset.i); var nx = document.querySelector('.cell[data-i="' + (+c.dataset.i + 1) + '"]'); if(nx) nx.focus(); }
 });
-document.getElementById('modeBar').addEventListener('click', function(e){ var b = e.target.closest('[data-mode]'); if(!b) return; if(b.dataset.mode !== MODE) RT = null; MODE = b.dataset.mode; store('deep_mode', MODE); drawNb(); });
+document.getElementById('modeBar').addEventListener('click', function(e){ if(e.target.closest('[data-lex]')){ LEXOPEN = !LEXOPEN; drawNb(); return; } var b = e.target.closest('[data-mode]'); if(!b) return; if(b.dataset.mode !== MODE) RT = null; MODE = b.dataset.mode; store('deep_mode', MODE); drawNb(); });
 document.getElementById('runAll').addEventListener('click', runAll);
 document.getElementById('resetRt').addEventListener('click', function(){ RT = null; drawNb(); });
 document.getElementById('pc').addEventListener('input', drawPc);
