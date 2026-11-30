@@ -621,7 +621,11 @@ var CELLS = [
   { ws:['eval'], run:'eval', code: "model.⟦evaluate⟧(⟦x_test⟧, ⟦y_test⟧)", blanks: ['evaluate'],
     md: '<b>⑦ 시험 보기(evaluate)</b> — 숨겨 둔 <b>시험용</b> 데이터로 손실과 정확도를 재요.',
     after: '시험용 정확도 <b>0.975</b>(1625개 중 약 1584개 정답). 훈련 마지막 정확도 0.970 과 비슷해서 <b>과적합은 아니에요</b>. <b>51/51</b> 은 1625 ÷ 32(evaluate 의 기본 묶음) → 올림 51.' },
-  { text: true, html: '<h4>🔁 더 알아보기 — 정규화(교과서 129쪽)</h4><p>특징마다 숫자 범위가 달라요(어떤 열은 0~1, 어떤 열은 0~11). 범위가 큰 열이 학습에 <b>지나치게 큰 영향</b>을 주지 않게 모든 열을 <b>0~1</b>로 맞춰요 — <b>최소-최대 정규화</b>.</p>' },
+  { text: true, html: '<h4>🔁 더 알아보기 — 정규화(교과서 129쪽)</h4><p>특징마다 숫자 범위가 달라요(어떤 열은 0~1, 어떤 열은 0~11). 범위가 큰 열이 학습에 <b>지나치게 큰 영향</b>을 주지 않게 모든 열을 <b>0~1</b>로 맞춰요 — <b>최소-최대 정규화</b>.</p>' +
+    '<p>📐 <b>계산식</b> (값 − 최솟값) ÷ (최댓값 − 최솟값) → 최솟값은 <b>0</b>, 최댓값은 <b>1</b>, 그 사이 값은 0과 1 사이가 돼요.<br>' +
+    '예) 어떤 기온 열의 최솟값이 −10℃, 최댓값이 10℃이면 0℃는 (0 − (−10)) ÷ (10 − (−10)) = 10 ÷ 20 = <b>0.5</b>. 음수인 최솟값을 빼면 <b>더하기</b>가 돼요.<br>' +
+    '🔑 <b>fit</b> 은 <b>공부용 데이터로만</b> 열마다 최솟값 · 최댓값(기준)을 재고, <b>transform</b> 은 그 기준 그대로 공부용 · 시험용을 <b>모두</b> 바꿔요. ' +
+    '그래서 시험용에 공부용 범위를 벗어난 값이 있으면 정규화한 값이 <b>0보다 작거나 1보다 클</b> 수도 있어요.</p>' },
   { ws:['data'], run:'mm', code: "from sklearn.preprocessing import MinMaxScaler\nscaler = ⟦MinMaxScaler⟧()\nscaler.⟦fit⟧(x_train)\nx_train = scaler.⟦transform⟧(x_train)\nx_test = scaler.transform(x_test)\n\nx_train[0]",
     blanks: ['MinMaxScaler', 'fit', 'transform'],
     md: '<b>정규화하기</b> — <code>fit</code> 으로 <b>공부용 데이터</b>의 열마다 최솟값 · 최댓값을 재고, <code>transform</code> 으로 <code>(값 − 최솟값) ÷ (최댓값 − 최솟값)</code> 을 계산해 바꿔요. 시험용도 <b>같은 기준</b>으로 바꿔요.',
