@@ -484,7 +484,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; text
       </div>
 
       <h3 class="mh" id="m-multi">③ 종류가 셋 이상이면 — 붓꽃 세 종류 <span class="tm">종마다 따로 → 평균</span></h3>
-      <div class="mcard">정밀도 · 재현율은 <b>종마다 «그 종 = 양성, 나머지 = 음성»</b>으로 하나씩 냅니다(코드 <code>average=None</code>). 오렌지3 표의 Prec · Recall · F1 은 이것을 <b>종마다 실제 개수(support)로 가중 평균</b>한 한 숫자예요(Target class: Average over classes).</div>
+      <div class="mcard">정밀도 · 재현율은 <b>종마다 «그 종 = 양성, 나머지 = 음성»</b>으로 하나씩 냅니다(코드 <code>average=None</code>). 오렌지3 표의 Prec · Recall · F1 은 이것을 <b>종마다 실제 개수(support)로 가중 평균</b>한 한 숫자예요(Target class: Average over classes). 코드에서 <code>average="macro"</code>는 종마다 낸 값을 <b>단순 평균</b>(종마다 같은 무게)한 것으로, 아래 표의 «단순 평균(macro)» 줄이에요.</div>
       <div class="tool2" id="mMulti"></div>
 
       <h3 class="mh" id="m-orange">④ 오렌지3 Test and Score 표 한눈에</h3>
