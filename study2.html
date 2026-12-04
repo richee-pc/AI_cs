@@ -1247,7 +1247,7 @@ function isolate(doc, keep, drop, range, cid){
   keep.forEach(function(id){
     var e = doc.getElementById(id); if(!e) return;
     e.hidden = false; e.removeAttribute('hidden'); e.style.setProperty('display','block','important');
-    for(var p = e; p && p !== doc.documentElement; p = p.parentElement) K.add(p);
+    for(var p = e; p && p !== doc.documentElement; p = p.parentElement){ K.add(p); p.classList.remove('lhide'); if(p.hidden) p.hidden = false; }
   });
   K.forEach(function(n){
     var p = n.parentElement; if(!p) return;
@@ -1285,7 +1285,8 @@ function prune(doc, drop, range, cid){
 function load(box, then){
   if(box._f){ if(then){ if(box._ready) then(box._f); else (box._q = box._q || []).push(then); } return; }
   var f = document.createElement('iframe'); f.loading = 'eager'; f.title = box.closest('section').querySelector('h2').textContent;
-  f.src = box.getAttribute('data-src'); box._f = f; if(then) (box._q = box._q || []).push(then);
+  var src0 = box.getAttribute('data-src'); f.src = src0 + (src0.indexOf('?') < 0 ? '?l=all' : '');   /* ?l=all: 반·날짜에 따라 «오늘 차시»만 남기고 접는 기능을 끔(칸이 비던 원인) */
+  box._f = f; if(then) (box._q = box._q || []).push(then);
   var keep = (box.getAttribute('data-keep') || '').split(',').filter(Boolean), drop = (box.getAttribute('data-drop') || '').split('|').filter(Boolean), range = (box.getAttribute('data-range') || '').split('|').filter(Boolean), cid = box.closest('section').id, tries = 0, done = false;
   function ready(){
     var doc; try{ doc = f.contentDocument; }catch(e){ doc = null; }
